@@ -84,7 +84,7 @@ def _ensure_runtime(m, report, cancel):
                 raise RuntimeError(f"Setting up the environment failed. Details: {log.name}")
         with log:
             if not config.runtime_python(rt).exists():
-                run("venv", "--python", "3.11", str(config.RUNTIMES / rt))
+                run("venv", "--python", m.get("python", "3.11"), str(config.RUNTIMES / rt))
             args = ["pip", "install", "--python", str(config.runtime_python(rt)), "-r", str(_requirements(rt)[0])]
             if len(_requirements(rt)) > 1:
                 args += ["--overrides", str(_requirements(rt)[1])]

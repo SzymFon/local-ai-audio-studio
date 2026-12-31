@@ -71,9 +71,9 @@ def _sound(kind, model_id, prompt, duration, name, category, variations, seed, l
 
 
 @mcp.tool()
-def generate_sound_effect(prompt: str, duration: float = 3, model_id: str = "sa3-small-sfx", name: str | None = None, category: str = "", variations: int = 1,
+def generate_sound_effect(prompt: str, duration: float = 3, model_id: str = "moss-sfx", name: str | None = None, category: str = "", variations: int = 1,
                           seed: int | None = None, loop: bool = False, negative_prompt: str = "", params: dict[str, float] | None = None, project_id: str | None = None) -> dict:
-    """Queue a sound effect. Categories used by the studio: Combat, Footsteps, Weapons, Magic, Creatures, Environment, Interactions, UI, Items, Foley. A negative prompt needs params {"cfg_scale": 3}."""
+    """Queue a sound effect. Categories used by the studio: Combat, Footsteps, Weapons, Magic, Creatures, Environment, Interactions, UI, Items, Foley. The default model needs an NVIDIA card; "sa3-small-sfx" runs on the processor, and there a negative prompt needs params {"cfg_scale": 3}."""
     return _sound("sfx", model_id, prompt, duration, name, category, variations, seed, loop, negative_prompt, params, project_id)
 
 

@@ -75,8 +75,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 export function useModel(kind: Kind) {
   const { models } = useStore()
   const fitting = models.filter(m => m.kinds.includes(kind)), installed = fitting.filter(m => m.status === 'installed')
-  const [id, setId] = useState(localStorage.getItem('model-' + kind) ?? '')
-  return { model: installed.find(m => m.id === id) ?? installed[0], installed, fitting, choose: (v: string) => { localStorage.setItem('model-' + kind, v); setId(v) } }
+  const key = 'model-' + (kind === 'sfx' ? 'effects' : kind) // 'model-sfx' held choices made before MOSS-SoundEffect became the default
+  const [id, setId] = useState(localStorage.getItem(key) ?? '')
+  return { model: installed.find(m => m.id === id) ?? installed[0], installed, fitting, choose: (v: string) => { localStorage.setItem(key, v); setId(v) } }
 }
 
 /** Repeat a generation exactly as before, with a new random seed. */

@@ -141,6 +141,10 @@ def test_nothing_is_faked_or_substituted(c):
     assert c.post("/api/generate/sfx", json=body | {"params": {"cfg_scale": 3, "pitch": 1}}).status_code == 422
     r = c.post("/api/generate/speech", json={"model_id": "qwen3-base", "text": "Cześć", "language": "pl"})
     assert r.status_code == 422 and "does not support this language" in r.json()["detail"]
+    moss = {"model_id": "moss-sfx", "prompt": "a door", "duration": 2, "negative_prompt": "music"}
+    assert c.post("/api/generate/sfx", json=moss).status_code == 409  # its normal guidance already allows a negative prompt
+    assert c.post("/api/generate/sfx", json=moss | {"params": {"cfg_scale": 1}}).status_code == 422
+    assert c.post("/api/generate/sfx", json=moss | {"duration": 31}).status_code == 422
     ace = {"model_id": "ace-step", "prompt": "a tavern tune", "duration": 20}
     assert c.post("/api/generate/music", json=ace | {"negative_prompt": "vocals"}).status_code == 422
     assert c.post("/api/generate/music", json=ace | {"duration": 5}).status_code == 422

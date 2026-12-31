@@ -1,0 +1,5 @@
+# Pinned official source: there is no release on PyPI. Its web demo is left out in the overrides.
+moss-soundeffect-v2 @ https://github.com/OpenMOSS/MOSS-TTS/archive/6d24d68d3cb785c9ce8b627e18e1ae83c162c7f0.zip#subdirectory=moss_soundeffect_v2
+torch==2.9.0
+torchaudio==2.9.0
+torchvision==0.24.0

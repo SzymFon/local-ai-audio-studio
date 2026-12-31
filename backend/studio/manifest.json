@@ -1,4 +1,76 @@
 {
+ "moss-sfx": {
+  "model_index.json": {
+   "size": 504,
+   "sha256": null,
+   "blob": "936d7fb5d4e492b6ac64bcce94c33fbfd3a56978"
+  },
+  "scheduler/scheduler_config.json": {
+   "size": 134,
+   "sha256": null,
+   "blob": "63d930b308ad1b05dd71b91a747d7f87ff903a11"
+  },
+  "transformer/config.json": {
+   "size": 311,
+   "sha256": null,
+   "blob": "8828d73f1202f94ef006db4655a6340659147f6e"
+  },
+  "transformer/diffusion_pytorch_model.safetensors": {
+   "size": 5664274560,
+   "sha256": "bda86e4d6730ff47cea47851d219880191e9d21d4d264b21a6ffe7cb2db9dfb0",
+   "blob": "fce7c67c0d5e47673f78dcf46bfeb9a787c433b0"
+  },
+  "vae/vae_128d_48k.pth": {
+   "size": 1486465965,
+   "sha256": "07e6139ff33bd21ba8a7a7f40ed24aab13ac0d100cd686f8a9f3e03dc5251cb1",
+   "blob": "0ac1b5dbe87a8ac785b9dfd248d5bed12fe4564d"
+  },
+  "text_encoder/config.json": {
+   "size": 726,
+   "sha256": null,
+   "blob": "044a86ecf7cb32238f3fae4184e55d354787edec"
+  },
+  "text_encoder/generation_config.json": {
+   "size": 239,
+   "sha256": null,
+   "blob": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+  },
+  "text_encoder/model-00001-of-00002.safetensors": {
+   "size": 3441185608,
+   "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+   "blob": "1414f1bda72e17b63551d847c05c68e3396ba717"
+  },
+  "text_encoder/model-00002-of-00002.safetensors": {
+   "size": 622329984,
+   "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+   "blob": "4aab3b30a4b8c6c1d0437a2576e0bea08507f12c"
+  },
+  "text_encoder/model.safetensors.index.json": {
+   "size": 25605,
+   "sha256": null,
+   "blob": "986d7db875b47d21f68530f6baac038f1b297b39"
+  },
+  "tokenizer/merges.txt": {
+   "size": 1671853,
+   "sha256": null,
+   "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+  },
+  "tokenizer/tokenizer.json": {
+   "size": 11422654,
+   "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "blob": "cd71f61a15a522601badb3dc960d800d9cb3766c"
+  },
+  "tokenizer/tokenizer_config.json": {
+   "size": 9732,
+   "sha256": null,
+   "blob": "417d038a63fa3de29cfde265caedae14d1a58d92"
+  },
+  "tokenizer/vocab.json": {
+   "size": 2776833,
+   "sha256": null,
+   "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+ },
  "sa3-small-sfx": {
   "tflite/sa3-sm-sfx/dit_fp32.tflite": {
    "size": 1845785264,

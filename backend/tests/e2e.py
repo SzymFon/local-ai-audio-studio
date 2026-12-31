@@ -6,6 +6,7 @@
 It creates a temporary project and a throwaway Unity folder, and removes everything it made at the end.
 """
 import json
+import os
 import sys
 import tempfile
 import time
@@ -16,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-API = "http://127.0.0.1:8765/api"
+API = f"http://127.0.0.1:{os.environ.get('AUDIO_STUDIO_PORT', '8765')}/api"
 made, failures = [], []
 
 
@@ -149,7 +150,10 @@ def main():
 
     try:
         for mid in wanted:
-            if mid == "sa3-small-sfx":
+            if mid == "moss-sfx":
+                step("Sound effect with MOSS-SoundEffect, two takes", sound(mid, "sfx", 2.25, "Sword hitting a wooden shield", variations=2))
+                step("Looped effect with MOSS-SoundEffect", sound(mid, "sfx", 5, "Campfire crackling", loop=True, loop_crossfade=1, negative_prompt="voices"))
+            elif mid == "sa3-small-sfx":
                 step("Sound effect, two takes", sound(mid, "sfx", 2, "Sword hitting a wooden shield", variations=2))
                 step("Seamless ambience loop", sound(mid, "ambience", 10, "Quiet forest at night, crickets", loop=True, loop_crossfade=2))
             elif mid == "sa3-small-music":

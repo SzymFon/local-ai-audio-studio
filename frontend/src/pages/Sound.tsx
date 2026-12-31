@@ -14,7 +14,7 @@ const TITLE = { sfx: 'Sound Effects', music: 'Music', ambience: 'Ambience' }
 const START = { sfx: 3, music: 45, ambience: 30 }
 const EMPTY = { sfx: ['Make your first effect', 'Describe a hit, a step, or a spell. Variations keep repeated sounds from getting dull.'], music: ['Write a theme with words', 'Pick a starting point or describe the mood, tempo and instruments.'], ambience: ['Fill the background', 'Describe a place. Turn on the loop and it plays without a seam.'] }
 const blank = (kind: SoundKind) => ({
-  prompt: '', negative: '', duration: START[kind], variations: kind === 'sfx' ? 3 : 1, seed: '', name: '', category: kind === 'sfx' ? 'Combat' : '', params: {} as Params,
+  prompt: '', negative: '', duration: START[kind], variations: kind === 'sfx' ? 3 : 1, seed: '', name: '', category: kind === 'sfx' ? 'Combat' : '', params: {} as Params, paramsFor: '',
   loop: kind === 'ambience', crossfade: 2, genre: '', mood: '', instruments: '', preset: '',
 })
 type Form = ReturnType<typeof blank>
@@ -37,14 +37,16 @@ function Generator({ kind }: { kind: SoundKind }) {
   // Genre, mood and instruments are words for the model, not separate controls, so the final prompt is always shown.
   const prompt = kind === 'music' ? [f.prompt, f.genre, f.mood, f.instruments].map(x => x.trim()).filter(Boolean).join(', ') : f.prompt.trim()
   const maxLen = m ? m.max_seconds - (f.loop ? f.crossfade : 0) : 120, longest = kind === 'sfx' ? Math.min(30, maxLen) : maxLen, duration = Math.max(m?.min_seconds ?? 0, Math.min(f.duration, longest))
-  const guidance = f.params.cfg_scale ?? 1
+  // Settings belong to one model: 8 steps are right for one and far too few for another.
+  const params = f.paramsFor === m?.id ? fit(m, f.params) : {}
+  const guidance = params.cfg_scale ?? m?.params.find(p => p.key === 'cfg_scale')?.default ?? 1
   const generate = async () => {
     if (!m || prompt.length < 2) return
     setError('')
     try {
       await api(`/generate/${kind}`, {
         model_id: m.id, project_id: s.project?.id ?? null, name: f.name || null, category: f.category, prompt, negative_prompt: m.negative_prompt ? f.negative : '', duration,
-        variations: f.variations, seed: f.seed === '' ? null : +f.seed, params: fit(m, f.params), loop: f.loop, loop_crossfade: f.crossfade,
+        variations: f.variations, seed: f.seed === '' ? null : +f.seed, params, loop: f.loop, loop_crossfade: f.crossfade,
       })
       s.reloadJobs()
     } catch (e) { setError((e as Error).message) }
@@ -53,7 +55,7 @@ function Generator({ kind }: { kind: SoundKind }) {
     const p = a.params
     if (!p.prompt) return s.notify('This sound was mixed from others, so there are no settings to copy.')
     pick.choose(a.model_id)
-    set({ prompt: p.prompt, genre: '', mood: '', instruments: '', preset: '', negative: p.negative_prompt ?? '', duration: p.duration, seed: String(a.seed ?? ''), variations: 1, name: '', category: a.category, params: p.params ?? {}, loop: !!p.loop, crossfade: p.loop_crossfade ?? 2 })
+    set({ prompt: p.prompt, genre: '', mood: '', instruments: '', preset: '', negative: p.negative_prompt ?? '', duration: p.duration, seed: String(a.seed ?? ''), variations: 1, name: '', category: a.category, params: p.params ?? {}, paramsFor: a.model_id, loop: !!p.loop, crossfade: p.loop_crossfade ?? 2 })
     s.notify('Settings copied to the form, including the seed')
   }
   const presets = kind === 'music' ? MUSIC_PRESETS : AMBIENCE_PRESETS, example = kind === 'sfx' ? SFX_IDEAS[f.category] ?? SFX_IDEAS.Combat : ''
@@ -84,7 +86,7 @@ function Generator({ kind }: { kind: SoundKind }) {
           <ModelPicker pick={pick} />
           <Field label="File name"><input className="field" maxLength={90} value={f.name} onChange={e => set({ name: e.target.value })} placeholder="Made from the description" /></Field>
           <Field label="Seed" hint="The same seed and settings give the same sound."><input className="field" type="number" min={0} max={2147483637} value={f.seed} onChange={e => set({ seed: e.target.value })} placeholder="Random" /></Field>
-          {m && <ParamControls specs={m.params} values={fit(m, f.params)} onChange={params => set({ params })} />}
+          {m && <ParamControls specs={m.params} values={params} onChange={params => set({ params, paramsFor: m.id })} />}
           {m?.negative_prompt && <Field label="Keep out of the sound" hint={guidance > 1 ? undefined : 'Raise Prompt guidance above 1 to use this. 3 is a good start.'}><input className="field disabled:opacity-50" disabled={guidance <= 1 && !f.negative} value={f.negative} onChange={e => set({ negative: e.target.value })} placeholder="Music, voices" /></Field>}
           {prompt !== f.prompt.trim() && <p className="text-xs text-dim">Sent to the model: <span className="text-ink">{prompt}</span></p>}
           <Button size="sm" onClick={() => setF(blank(kind))}>Clear the whole form</Button>

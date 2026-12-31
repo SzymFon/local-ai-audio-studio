@@ -54,6 +54,11 @@ _TOKENIZER = ["added_tokens.json", "chat_template.jinja", "config.json", "merges
 ACE_FILES = ["config.json", "acestep-v15-turbo/config.json", "acestep-v15-turbo/model.safetensors", "acestep-v15-turbo/silence_latent.pt",
              "vae/config.json", "vae/diffusion_pytorch_model.safetensors",
              *(f"{d}/{f}" for d in ("Qwen3-Embedding-0.6B", "acestep-5Hz-lm-1.7B") for f in _TOKENIZER)]
+MOSS_SFX_FILES = [
+    "model_index.json", "scheduler/scheduler_config.json", "transformer/config.json", "transformer/diffusion_pytorch_model.safetensors",
+    "vae/vae_128d_48k.pth", "text_encoder/config.json", "text_encoder/generation_config.json", "text_encoder/model-00001-of-00002.safetensors",
+    "text_encoder/model-00002-of-00002.safetensors", "text_encoder/model.safetensors.index.json", "tokenizer/merges.txt",
+    "tokenizer/tokenizer.json", "tokenizer/tokenizer_config.json", "tokenizer/vocab.json"]
 QWEN_FILES = ["config.json", "generation_config.json", "merges.txt", "model.safetensors", "preprocessor_config.json",
               "speech_tokenizer/config.json", "speech_tokenizer/configuration.json", "speech_tokenizer/model.safetensors",
               "speech_tokenizer/preprocessor_config.json", "tokenizer_config.json", "vocab.json"]
@@ -68,6 +73,15 @@ def qwen(id, name, repo, revision, mode, desc, vram, **kw):
 
 
 MODELS = [
+    # First, so it is the default for sound effects.
+    dict(id="moss-sfx", name="MOSS-SoundEffect v2.0", developer="OpenMOSS", kinds=["sfx"],
+         description="Sound effects up to 30 s, mono 48 kHz. Follows the description more closely than Stable Audio in our small test.",
+         repo="OpenMOSS-Team/MOSS-SoundEffect-v2.0", revision="517659da401f2702565ddafda9379efc7ccfc6ab", store="moss-sfx", files=MOSS_SFX_FILES,
+         license=APACHE, runtime="moss-sfx", python="3.12", worker="moss_sfx_worker.py", device="cuda", vram_gb=8, ram_gb=10, min_seconds=0.5,
+         max_seconds=30, sample_rate=48000, negative_prompt=True, options={}, languages=None,
+         params=[num("steps", "Steps", 50, 20, 100, 5, "The authors use 100. In our test 50 matched the description just as well in half the time."),
+                 num("cfg_scale", "Prompt guidance", 4.0, 1.0, 8.0, 0.5, "Higher follows the description more closely.")],
+         notes="Runs on the graphics card, about 15 seconds per sound. Reads English and Chinese. Name one event and how it sounds."),
     sa3("sa3-small-sfx", "Stable Audio 3 Small SFX", "sm-sfx", ["tflite/sa3-sm-sfx/dit_fp32.tflite"], 120, ["sfx", "ambience"],
         "Sound effects and environmental audio, stereo 44.1 kHz.", 4),
     sa3("sa3-small-music", "Stable Audio 3 Small Music", "sm-music", ["tflite/sa3-sm-music/dit_fp32.tflite"], 120, ["music"],

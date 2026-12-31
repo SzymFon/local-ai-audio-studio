@@ -29,7 +29,7 @@ Generation returns a job at once. Jobs run one after another. Parameters that a 
 import httpx
 
 api = httpx.Client(base_url="http://127.0.0.1:8765/api", timeout=90)
-job = api.post("/generate/sfx", json={"model_id": "sa3-small-sfx", "prompt": "heavy steel sword swing, whoosh", "duration": 2, "name": "sword_swing"}).json()
+job = api.post("/generate/sfx", json={"model_id": "moss-sfx", "prompt": "heavy steel sword swing, whoosh", "duration": 2, "name": "sword_swing"}).json()
 while job["status"] in ("queued", "running"):
     job = api.get(f"/jobs/{job['id']}", params={"wait": 30}).json()
 print(job["status"], job["error"], [a["current_path"] for a in job.get("assets", [])])

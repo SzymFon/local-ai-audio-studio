@@ -17,12 +17,14 @@ The window starts the backend and stops it on close. If audio is still being gen
 - Windows 10 or 11 with 16 GB of memory or more
 - For speech and voice design: an NVIDIA graphics card with 5 to 7 GB of free memory, depending on the model
 - For music with ACE-Step: an NVIDIA graphics card with about 9 GB of free memory
+- For sound effects with MOSS-SoundEffect: an NVIDIA graphics card with about 8 GB of free memory
 - For sound effects, music and ambience with Stable Audio: only the processor
 
 ## Models
 
 | Model | Used for | Download | Runs on | Licence | Commercial use |
 |---|---|---|---|---|---|
+| MOSS-SoundEffect v2.0 | Effects up to 30 s, the default | 11.2 GB | NVIDIA, about 8 GB | Apache 2.0 | Yes |
 | Stable Audio 3 Small SFX | Effects, ambience | 2.7 GB | Processor | Stability AI Community | Free under US$1M yearly revenue, registration required |
 | Stable Audio 3 Small Music | Music up to 2 min | 2.7 GB | Processor | Stability AI Community | As above |
 | Stable Audio 3 Medium | Music, effects and ambience up to 6 min 20 s | 2.5 GB | Processor | Stability AI Community | As above |
@@ -44,6 +46,7 @@ The Stable Audio models share some files, and each writes a cache about as big a
 ## Limits to know about
 
 - **Stable Audio 3** uses Stability AI's own processor build (LiteRT), because the standard checkpoints require a Hugging Face account that accepted the terms. Medium is the 8-bit build.
+- **MOSS-SoundEffect** makes mono sound and reads English and Chinese. A short hit can start a second or two into the clip; cut the silence in the editor.
 - **A negative prompt** needs *Prompt guidance* above 1 and doubles the generation time.
 - **Emotions:** no installed dialogue model supports named emotions. Chatterbox has an intensity slider. The emotion you write on a line is a note for you, kept as a tag; it is not sent to the model.
 - **Polish:** Qwen3-TTS does not speak it. Design a Polish voice with VoxCPM2, then use VoxCPM2 or Chatterbox for the lines. A voice designed in English can speak Polish with Chatterbox; set *Reference adherence* to 0 to reduce the accent.

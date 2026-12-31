@@ -247,7 +247,7 @@ def sound(kind, r: SoundRequest):
         raise ValueError("The loop crossfade must be shorter than the sound")
     if r.negative_prompt.strip() and not m["negative_prompt"]:
         raise ValueError(f"{m['name']} does not support a negative prompt")
-    if r.negative_prompt.strip() and r.params.get("cfg_scale", 1) <= 1:
+    if r.negative_prompt.strip() and validate(m, r.params)["cfg_scale"] <= 1:
         raise ValueError("A negative prompt only works with Prompt guidance above 1. Raise it (3 is a good start) or clear the negative prompt.")
     if r.loop:
         render += m.get("loop_tail", 0)  # this model ends tracks with a fade and silence; the engine cuts it off before it makes the loop

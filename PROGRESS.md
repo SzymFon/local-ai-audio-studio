@@ -1,6 +1,6 @@
 # Progress
 
-State on 30 December 2026. "Checked" means done on the computer described in [docs/PLAN.md](docs/PLAN.md) with real generated audio, not mocked results.
+State on 31 December 2026. "Checked" means done on the computer described in [docs/PLAN.md](docs/PLAN.md) with real generated audio, not mocked results.
 
 ## Phase 1: Technical foundation
 
@@ -47,6 +47,7 @@ State on 30 December 2026. "Checked" means done on the computer described in [do
 
 - [x] VoxCPM2: Polish voices from a description, and dialogue in 30 languages. Checked: nine Polish lines in two versions turned back into text by a speech recogniser, next to the same lines from Chatterbox
 - [x] ACE-Step 1.5: instrumental music from 10 s to 4 min. Checked: length, level, silence at the end and loops
+- [x] MOSS-SoundEffect v2.0: the default for sound effects. Checked next to both Stable Audio models on seven descriptions, 17 or 18 sounds each, with a tool that scores how well a sound matches its description: 0.45 against 0.38 (Small SFX) and 0.35 (Medium). A small test, without a listener
 - [x] Voice Designer lists the languages of all installed voice models and switches to one that speaks the chosen language
 
 ## Not done or not checked
