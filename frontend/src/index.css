@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Design tokens. Components use only these names, so a theme or a module changes colour in one place. */
+:root {
+  color-scheme: dark;
+  --app: #141519; --surface: #1d1f24; --elevated: #25272d; --hover: #2e3138; --well: #17181c;
+  --border: #30323a; --border-strong: #4a4d58; --text: #f1f1f3; --text-2: #a0a3ae; --bad: #f28b82; --good: #7fcf9b;
+  --wave: #6d717d; --shadow: 0 12px 32px rgb(0 0 0 / .45); --mix: white;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --app: #f4f4f6; --surface: #ffffff; --elevated: #ececf0; --hover: #e1e1e7; --well: #f8f8fa;
+  --border: #d9dae0; --border-strong: #a9acb8; --text: #1b1c21; --text-2: #5a5d68; --bad: #b3372b; --good: #1c7443;
+  --wave: #9a9eab; --shadow: 0 12px 32px rgb(20 21 25 / .16); --mix: black;
+}
+/* --accent fills, --accent-text writes on a surface, --accent-ink writes on a fill. Neutral pages use the text colour. */
+:root, [data-module] { --accent: var(--text); --accent-text: var(--text); --accent-ink: var(--app); }
+[data-module="sfx"] { --accent: #4389e8; --accent-text: #6ba3f0; }
+[data-module="voices"] { --accent: #9865dd; --accent-text: #b792ea; }
+[data-module="dialogues"] { --accent: #d96a9f; --accent-text: #e588b5; }
+[data-module="music"] { --accent: #d9a437; --accent-text: #ddb055; }
+[data-module="ambience"] { --accent: #43b49d; --accent-text: #55c4ae; }
+[data-module="library"] { --accent: #529ab3; --accent-text: #69afc9; }
+:is([data-module="sfx"], [data-module="voices"], [data-module="dialogues"], [data-module="music"], [data-module="ambience"], [data-module="library"]) { --accent-ink: #0b0c10; }
+:root[data-theme="light"] :is([data-module="sfx"]), :root[data-theme="light"][data-module="sfx"] { --accent-text: #2460b5; }
+:root[data-theme="light"] :is([data-module="voices"]), :root[data-theme="light"][data-module="voices"] { --accent-text: #7440bd; }
+:root[data-theme="light"] :is([data-module="dialogues"]), :root[data-theme="light"][data-module="dialogues"] { --accent-text: #a83a6e; }
+:root[data-theme="light"] :is([data-module="music"]), :root[data-theme="light"][data-module="music"] { --accent-text: #7d5a0c; }
+:root[data-theme="light"] :is([data-module="ambience"]), :root[data-theme="light"][data-module="ambience"] { --accent-text: #1c6e60; }
+:root[data-theme="light"] :is([data-module="library"]), :root[data-theme="light"][data-module="library"] { --accent-text: #27677f; }
+
+@theme inline {
+  --color-app: var(--app); --color-panel: var(--surface); --color-raised: var(--elevated); --color-hover: var(--hover); --color-well: var(--well);
+  --color-line: var(--border); --color-line-strong: var(--border-strong); --color-ink: var(--text); --color-dim: var(--text-2);
+  --color-accent: var(--accent); --color-accent-text: var(--accent-text); --color-accent-ink: var(--accent-ink);
+  --color-bad: var(--bad); --color-good: var(--good);
+  --radius-sm: 6px; --radius-ctl: 10px; --radius-card: 16px; --radius-dialog: 20px;
+  --shadow-pop: var(--shadow);
+}
+@theme {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text-xs: 12px; --text-xs--line-height: 1.5;
+  --text-sm: 14px; --text-sm--line-height: 1.5;
+  --text-md: 16px; --text-md--line-height: 1.4;
+  --text-title: 24px; --text-title--line-height: 1.25;
+}
+
+body { @apply bg-app font-sans text-sm text-ink antialiased; }
+h1, h2, h3 { font-family: var(--font-display); }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+button:not(:disabled), select, summary { cursor: pointer; }
+::placeholder { color: var(--text-2); opacity: .9; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 99px; background: var(--border-strong) content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--text-2); }
+::-webkit-scrollbar-corner { background: none; }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+
+@layer components {
+  .field { @apply min-h-10 w-full rounded-ctl border border-line bg-well px-3 py-2 text-ink transition-colors; }
+  .field:hover:not(:disabled) { border-color: var(--border-strong); }
+  .field:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 1px var(--accent-text); }
+  select.field { appearance: none; padding-right: 2rem; background-position: right .75rem center; background-repeat: no-repeat; background-size: 10px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23878b97' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E"); }
+  select.field option { background: var(--surface); color: var(--text); }
+  .card { @apply rounded-card border border-line bg-panel; }
+
+  input[type="checkbox"]:not(.switch) { appearance: none; width: 18px; height: 18px; border: 1.5px solid var(--border-strong); border-radius: 6px; background: var(--well) center / 12px no-repeat; transition: background-color .12s, border-color .12s; cursor: pointer; }
+  input[type="checkbox"]:not(.switch):checked { border-color: var(--accent); background-color: var(--accent); }
+  input[type="checkbox"]:not(.switch):checked::before { content: ""; display: block; width: 100%; height: 100%; background: var(--accent-ink); clip-path: polygon(18% 48%, 30% 37%, 44% 52%, 71% 23%, 83% 34%, 45% 76%); }
+  .switch { appearance: none; position: relative; width: 36px; height: 20px; border-radius: 99px; background: var(--border-strong); transition: background-color .15s; cursor: pointer; }
+  .switch::before { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 99px; background: #fff; transition: transform .15s; }
+  .switch:checked { background: var(--accent); }
+  .switch:checked::before { transform: translateX(16px); background: var(--accent-ink); }
+
+  input[type="range"] { --fill: 0%; appearance: none; height: 20px; background: none; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 99px; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill) 100% no-repeat var(--border); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -5.5px; border-radius: 99px; border: 3px solid var(--accent); background: var(--surface); transition: transform .12s; }
+  input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+
+  .file { @apply file:mr-3 file:rounded-sm file:border-0 file:bg-raised file:px-2.5 file:py-1 file:text-ink; }
+  .link { @apply font-medium text-accent-text underline decoration-1 underline-offset-3 hover:decoration-2; }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  dialog::backdrop { background: rgb(0 0 0 / .55); }
+  dialog[open] { animation: rise .16s ease-out; }
+  dialog.drawer[open] { animation: slide .2s ease-out; }
+  [popover]:popover-open { animation: rise .1s ease-out; }
+  .breathe { animation: breathe 1.4s ease-in-out infinite; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes breathe { 50% { opacity: .35; } }

@@ -1,0 +1,19 @@
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+nano-vllm; sys_platform == 'never'
+gradio; sys_platform == 'never'
+matplotlib; sys_platform == 'never'
+fastapi; sys_platform == 'never'
+uvicorn; sys_platform == 'never'
+python-multipart; sys_platform == 'never'
+lycoris-lora; sys_platform == 'never'
+lightning; sys_platform == 'never'
+tensorboard; sys_platform == 'never'
+modelscope; sys_platform == 'never'
+torchcodec; sys_platform == 'never'
+torchao; sys_platform == 'never'
+peft; sys_platform == 'never'
+typer-slim; sys_platform == 'never'
+mlx; sys_platform == 'never'
+mlx-lm; sys_platform == 'never'

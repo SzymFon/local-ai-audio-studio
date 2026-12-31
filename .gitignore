@@ -1,0 +1,14 @@
+# Your sounds, voices, database, models and engine environments
+/data/
+
+# Installed or built by setup.ps1
+node_modules/
+.venv/
+/frontend/dist/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+.env*
+.cache/

@@ -1,0 +1,4 @@
+torch==2.8.0
+torchaudio==2.8.0
+gradio; sys_platform == 'never'
+resemble-perth==1.0.1

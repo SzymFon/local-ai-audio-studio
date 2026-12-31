@@ -1,0 +1,373 @@
+{
+ "sa3-small-sfx": {
+  "tflite/sa3-sm-sfx/dit_fp32.tflite": {
+   "size": 1845785264,
+   "sha256": "06ea22d57bd94318ea4e11d5d4c104f2bb17eca0540623db048bdef33aba5753",
+   "blob": "c2f010620c889fb0e20fd0f7d19ad817ef9e9540"
+  },
+  "tflite/t5gemma/encoder_fp16.tflite": {
+   "size": 563818608,
+   "sha256": "8530d0b3e6b9b9dcf1239145c2a853fb749708eaddbb472ff8f0802b50059372",
+   "blob": "189fc51e5b4827bae132bedcbdee357ee255cb7a"
+  },
+  "tflite/same-s/dec_fp32.tflite": {
+   "size": 246097396,
+   "sha256": "b8b6730b542f334d79e9d9c2aa6ffe46b119c78cf4f9100d532bd77abf8a9861",
+   "blob": "8276716b5554a761c2de7d847b9d5bfc2e6f1357"
+  },
+  "LICENSE.md": {
+   "size": 11852,
+   "sha256": null,
+   "blob": "1d9ce2ee1067327543544de197291726e4fc57a4"
+  }
+ },
+ "sa3-small-music": {
+  "tflite/sa3-sm-music/dit_fp32.tflite": {
+   "size": 1845785264,
+   "sha256": "3fd214377c48f31521aeee08fd1202ab0a8ea4135d2358f6cec9a443f7bf35f6",
+   "blob": "573afcaaf63281d8c003e544212aa887d9669b98"
+  },
+  "tflite/t5gemma/encoder_fp16.tflite": {
+   "size": 563818608,
+   "sha256": "8530d0b3e6b9b9dcf1239145c2a853fb749708eaddbb472ff8f0802b50059372",
+   "blob": "189fc51e5b4827bae132bedcbdee357ee255cb7a"
+  },
+  "tflite/same-s/dec_fp32.tflite": {
+   "size": 246097396,
+   "sha256": "b8b6730b542f334d79e9d9c2aa6ffe46b119c78cf4f9100d532bd77abf8a9861",
+   "blob": "8276716b5554a761c2de7d847b9d5bfc2e6f1357"
+  },
+  "LICENSE.md": {
+   "size": 11852,
+   "sha256": null,
+   "blob": "1d9ce2ee1067327543544de197291726e4fc57a4"
+  }
+ },
+ "sa3-medium": {
+  "tflite/sa3-m/dit_w8a8.tflite": {
+   "size": 1667708664,
+   "sha256": "e60ea3a8b530de93ee7f1fd7b4426597006dbcde7bce45750d39c439f4ef9602",
+   "blob": "3255a76374d3300cf997ce3f5d1ba9d48e47fdc3"
+  },
+  "tflite/t5gemma/encoder_fp16.tflite": {
+   "size": 563818608,
+   "sha256": "8530d0b3e6b9b9dcf1239145c2a853fb749708eaddbb472ff8f0802b50059372",
+   "blob": "189fc51e5b4827bae132bedcbdee357ee255cb7a"
+  },
+  "tflite/same-s/dec_fp32.tflite": {
+   "size": 246097396,
+   "sha256": "b8b6730b542f334d79e9d9c2aa6ffe46b119c78cf4f9100d532bd77abf8a9861",
+   "blob": "8276716b5554a761c2de7d847b9d5bfc2e6f1357"
+  },
+  "LICENSE.md": {
+   "size": 11852,
+   "sha256": null,
+   "blob": "1d9ce2ee1067327543544de197291726e4fc57a4"
+  }
+ },
+ "ace-step": {
+  "config.json": {
+   "size": 1968,
+   "sha256": null,
+   "blob": "6a0b5c09a654614302947fd1d7041f7ed0764d8c"
+  },
+  "acestep-v15-turbo/config.json": {
+   "size": 1968,
+   "sha256": null,
+   "blob": "6a0b5c09a654614302947fd1d7041f7ed0764d8c"
+  },
+  "acestep-v15-turbo/model.safetensors": {
+   "size": 4787825604,
+   "sha256": "3f6e0797fad420a39bd33979eb6e840e30989e34a3794e843d23b60ec6e422d7",
+   "blob": "dd5858cb03b6587350e2c4abc4fd55c0ae7dc39b"
+  },
+  "acestep-v15-turbo/silence_latent.pt": {
+   "size": 3841215,
+   "sha256": "a778e9dd942f5e8b2c09c55370782d318834432b03dabbcdf70e6ed49ad6358b",
+   "blob": "6b1e0f254e47f4f23ec505313d05e1d9fd09ae3e"
+  },
+  "vae/config.json": {
+   "size": 425,
+   "sha256": null,
+   "blob": "f49eb7b261dde15ed29c0fa1e790251dcecbd280"
+  },
+  "vae/diffusion_pytorch_model.safetensors": {
+   "size": 337431388,
+   "sha256": "da17edb604c40deaf09e9b24974e590d1ca83a374070e5d0884cfa4bed9a99b0",
+   "blob": "1b5eb1b18009ae7ad96c3bda6412517b68ec2bc2"
+  },
+  "Qwen3-Embedding-0.6B/added_tokens.json": {
+   "size": 707,
+   "sha256": null,
+   "blob": "b54f9135e44c1e81047e8d05cb027af8bc039eed"
+  },
+  "Qwen3-Embedding-0.6B/chat_template.jinja": {
+   "size": 4116,
+   "sha256": null,
+   "blob": "699ff8df401fe4788525e9c1f9b86a99eadd6230"
+  },
+  "Qwen3-Embedding-0.6B/config.json": {
+   "size": 1359,
+   "sha256": null,
+   "blob": "21bd712c76114dc22587c6eeb84ab64186c9d245"
+  },
+  "Qwen3-Embedding-0.6B/merges.txt": {
+   "size": 1671853,
+   "sha256": null,
+   "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+  },
+  "Qwen3-Embedding-0.6B/model.safetensors": {
+   "size": 1191586416,
+   "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd",
+   "blob": "9116264a405846ebfe4e95556b63b1ca07c892a0"
+  },
+  "Qwen3-Embedding-0.6B/special_tokens_map.json": {
+   "size": 613,
+   "sha256": null,
+   "blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+  },
+  "Qwen3-Embedding-0.6B/tokenizer.json": {
+   "size": 11423705,
+   "sha256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+   "blob": "18a4abbf4a408dc534006a455544dcc195f356d2"
+  },
+  "Qwen3-Embedding-0.6B/tokenizer_config.json": {
+   "size": 5404,
+   "sha256": null,
+   "blob": "ddaf69808214a44fdd26d3785b66c1367c78277a"
+  },
+  "Qwen3-Embedding-0.6B/vocab.json": {
+   "size": 2776833,
+   "sha256": null,
+   "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  },
+  "acestep-5Hz-lm-1.7B/added_tokens.json": {
+   "size": 2217787,
+   "sha256": null,
+   "blob": "584075018edeacd6dcc031b3e2cbbf90836eba41"
+  },
+  "acestep-5Hz-lm-1.7B/chat_template.jinja": {
+   "size": 4168,
+   "sha256": null,
+   "blob": "01be9b307daa2d425f7c168c9fb145a286e0afb4"
+  },
+  "acestep-5Hz-lm-1.7B/config.json": {
+   "size": 1385,
+   "sha256": null,
+   "blob": "1325891e0f2cb06ea22906f9c89047d09d0dac1f"
+  },
+  "acestep-5Hz-lm-1.7B/merges.txt": {
+   "size": 1671853,
+   "sha256": null,
+   "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+  },
+  "acestep-5Hz-lm-1.7B/model.safetensors": {
+   "size": 3708521528,
+   "sha256": "f161689da73e5ecefa28ff780d51c2d92a00f056d021d7933c779ed5c6cd7db8",
+   "blob": "24177a84e9d1da125ef1a6c87493f07c2fb3565c"
+  },
+  "acestep-5Hz-lm-1.7B/special_tokens_map.json": {
+   "size": 1824199,
+   "sha256": null,
+   "blob": "aa26266349a0f38be608e07138c9047356309551"
+  },
+  "acestep-5Hz-lm-1.7B/tokenizer.json": {
+   "size": 24321939,
+   "sha256": "35af56c3f5cb3ea2cc578aa28a8937770981d504f183ac5c8c38baf4bbd4af4d",
+   "blob": "9ddbbfa4ab39a70635bbde85a4cb422afeae7d88"
+  },
+  "acestep-5Hz-lm-1.7B/tokenizer_config.json": {
+   "size": 14072925,
+   "sha256": "6cd70cdd89425971794f5235562edcc608b0629a6c4686ae51a8b8c8b8ba5e95",
+   "blob": "b24427adb48675a5389bd54813b4e63f1b7127f8"
+  },
+  "acestep-5Hz-lm-1.7B/vocab.json": {
+   "size": 2776833,
+   "sha256": null,
+   "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+ },
+ "chatterbox-mtl": {
+  "ve.pt": {
+   "size": 5698626,
+   "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1",
+   "blob": "adae22451d455ceb0592efc42464cadb21978b2a"
+  },
+  "t3_mtl23ls_v3.safetensors": {
+   "size": 2143989928,
+   "sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953",
+   "blob": "1c209b87ad60fc1d4924b0ae2aee5c830c2a4a91"
+  },
+  "s3gen.pt": {
+   "size": 1057165844,
+   "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3",
+   "blob": "d4ef76740efef1aeb5eb1415214083288cf2cfde"
+  },
+  "grapheme_mtl_merged_expanded_v1.json": {
+   "size": 69989,
+   "sha256": null,
+   "blob": "d27fb3f2fd38ca39b7bbfbf83a13b3c617e551df"
+  },
+  "conds.pt": {
+   "size": 107374,
+   "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e",
+   "blob": "e13b43d1ce809473454627428ff413ebfc7e8660"
+  },
+  "Cangjie5_TC.json": {
+   "size": 1920163,
+   "sha256": null,
+   "blob": "d77891f84ca1db0d6f7058a4ee081d4bb0bfe88e"
+  }
+ },
+ "voxcpm2": {
+  "audiovae.pth": {
+   "size": 376951122,
+   "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+   "blob": "036ef0b5ced85736b842e31d35bd39606845d830"
+  },
+  "config.json": {
+   "size": 4336,
+   "sha256": null,
+   "blob": "792f1c223ed607f9e508c0a0deb15dd9532483be"
+  },
+  "model.safetensors": {
+   "size": 4580080592,
+   "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+   "blob": "d53929032ba7405f13a6236df11cd12da17d995a"
+  },
+  "special_tokens_map.json": {
+   "size": 1632,
+   "sha256": null,
+   "blob": "8619dda6f3eb6d60d0a1bb274820054e46f41699"
+  },
+  "tokenization_voxcpm2.py": {
+   "size": 2895,
+   "sha256": null,
+   "blob": "e7d768677298d058fa6ef8b160e3ca4430997fad"
+  },
+  "tokenizer.json": {
+   "size": 3676772,
+   "sha256": null,
+   "blob": "41a5c2a8dba4058dd1ad73fb898abf5e4f64f0f9"
+  },
+  "tokenizer_config.json": {
+   "size": 5059,
+   "sha256": null,
+   "blob": "fecf4cdae73b57053cac2ad34c67febbe4e4f08b"
+  }
+ },
+ "qwen3-voicedesign": {
+  "config.json": {
+   "size": 4421,
+   "sha256": null,
+   "blob": "2c2c027c574a85c0d5a5d48e3cfed1a8a051ff9d"
+  },
+  "generation_config.json": {
+   "size": 245,
+   "sha256": null,
+   "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+  },
+  "merges.txt": {
+   "size": 1671839,
+   "sha256": null,
+   "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+  },
+  "model.safetensors": {
+   "size": 3833402552,
+   "sha256": "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522",
+   "blob": "efa387326985d203594f4b672e25f973525f377c"
+  },
+  "preprocessor_config.json": {
+   "size": 127,
+   "sha256": null,
+   "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+  },
+  "speech_tokenizer/config.json": {
+   "size": 2336,
+   "sha256": null,
+   "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+  },
+  "speech_tokenizer/configuration.json": {
+   "size": 76,
+   "sha256": null,
+   "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+  },
+  "speech_tokenizer/model.safetensors": {
+   "size": 682293092,
+   "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+   "blob": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712"
+  },
+  "speech_tokenizer/preprocessor_config.json": {
+   "size": 234,
+   "sha256": null,
+   "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+  },
+  "tokenizer_config.json": {
+   "size": 7344,
+   "sha256": null,
+   "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+  },
+  "vocab.json": {
+   "size": 2776833,
+   "sha256": null,
+   "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+ },
+ "qwen3-base": {
+  "config.json": {
+   "size": 4494,
+   "sha256": null,
+   "blob": "81b57e8e790c07e8fa7f82d8bdfd7574d485c396"
+  },
+  "generation_config.json": {
+   "size": 245,
+   "sha256": null,
+   "blob": "1872b16d4535564abf2db5d6debe6cddd82b7f2e"
+  },
+  "merges.txt": {
+   "size": 1671839,
+   "sha256": null,
+   "blob": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+  },
+  "model.safetensors": {
+   "size": 3857413744,
+   "sha256": "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c",
+   "blob": "ddd8a08fb25fddc128a33dd3f7352c778acce927"
+  },
+  "preprocessor_config.json": {
+   "size": 127,
+   "sha256": null,
+   "blob": "0525dd953bb9241912f7147666f0d535165d5d4f"
+  },
+  "speech_tokenizer/config.json": {
+   "size": 2336,
+   "sha256": null,
+   "blob": "06cc8dc4c5ec8a1929086b71b98c313020d9268b"
+  },
+  "speech_tokenizer/configuration.json": {
+   "size": 76,
+   "sha256": null,
+   "blob": "ab58e2eaf53cd14a1a2a7527d9261ceea93a24cd"
+  },
+  "speech_tokenizer/model.safetensors": {
+   "size": 682293092,
+   "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+   "blob": "026d66bfb5d730dcfd56450c5e9e51b3ef4e0712"
+  },
+  "speech_tokenizer/preprocessor_config.json": {
+   "size": 234,
+   "sha256": null,
+   "blob": "ba40914f4f49ab98a8ca545d4892ef7291a39592"
+  },
+  "tokenizer_config.json": {
+   "size": 7344,
+   "sha256": null,
+   "blob": "6ff9fd60cc623bb54bbd603cbd418c97a11528d7"
+  },
+  "vocab.json": {
+   "size": 2776833,
+   "sha256": null,
+   "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+  }
+ }
+}

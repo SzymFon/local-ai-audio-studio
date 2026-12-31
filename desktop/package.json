@@ -1,0 +1,9 @@
+{
+  "name": "local-ai-audio-studio",
+  "productName": "Audio Studio",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "45.8.3" }
+}
